@@ -28,8 +28,57 @@ const options = {
           
         },
       },
-      
+      schemas: {
+        Ticket: {
+          type: 'object',
+          properties: {
+            _id: { type: "objectId" },
+            title: { type: 'string' },
+            description: { type: 'string' },
+            priority: { type: 'string' },
+            status: { type: 'string' },
+            created_by: { type: 'objectId' },
+            assigned_to: { type: 'string' },
+          },
+        },
+        TicketComment: {
+          type: 'object',
+          properties: {
+            _id: { type: "objectId" },
+            ticket_id: { type: "objectId" },
+            comment: { type: 'string' },
+            created_by: { type: 'objectId' },
+          },
+        },
+        TicketStatusLog: {
+          type: 'object',
+          properties: {
+            _id: { type: "objectId" },
+            ticket_id: { type: "objectId" },
+            old_status: { type: 'string' },
+            new_status: { type: 'string' },
+            changed_by: { type: 'objectId' },
+          },
+        },
+        User: {
+          type: 'object',
+          properties: {
+            _id: { type: "objectId" },
+            name: { type: 'string' },
+            email: { type: 'string' },
+            role: { type: 'string' },
+          },
+        },
+        Role: {
+          type: 'object',
+          properties: {
+            _id: { type: "objectId" },
+            name: { type: 'string' },
+          },
+        },
+      }
     },
+    
   },
   apis: ['./routes/*.js', './app.js'],
 };

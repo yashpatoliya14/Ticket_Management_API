@@ -5,7 +5,6 @@ const setupSwagger = require('./swagger')
 const dotenv = require('dotenv');
 const authRoutes = require('./routes/auth');
 const userRoutes = require('./routes/user');
-const roleRoutes = require('./routes/role');
 const ticketRoutes = require('./routes/ticket');
 const ticketCommentRoutes = require('./routes/ticketComment');
 const verifyUser = require('./middlewares/verifyUser');
@@ -23,7 +22,6 @@ mongoose.connect(process.env.MONGO_URL || "").then(() => {
 
     //routes
     app.use("/auth",authRoutes);
-    app.use("/",roleRoutes);
     app.use("/",verifyUser,userRoutes);
     app.use("/ticket",verifyUser,ticketRoutes);
     app.use("/",ticketCommentRoutes)

@@ -4,7 +4,7 @@ const { createTicketStatusLog } = require("./ticketStatusLog");
 
 const createTicket = async function (req, res) {
     const { title, description, priority } = req.body;
-    
+
     console.log("asldn");
     const role = await getRole(req, res);
     const userId = await getUserId(req, res);
@@ -89,7 +89,7 @@ const statusUpdate = async function (req, res) {
         return res.status(400).json({ message: "Ticket status is same" });
     }
     if((ticket.status == "IN_PROGRESS" && status == "RESOLVED") || (ticket.status == "OPEN" && status == "IN_PROGRESS") || (ticket.status == "RESOLVED" && status == "CLOSED")){
-    
+
         const ticketStatusLog = await createTicketStatusLog(ticket.status, status, user_id, id);
         ticket.status = status;
         await ticket.save();
@@ -103,13 +103,14 @@ const deleteTicket = async function (req, res) {
     const { id } = req.params;
 
     const role = await getRole(req, res);
-    if(role.name == "USER" || role.name == "SUPPORT"){
+    if (role.name == "USER" || role.name == "SUPPORT") {
         return res.status(403).json({ message: "Unauthorized" });
     }
-    const ticket = await Ticket.deleteOne({ _id: id });
+    const ticket = await Ticket.findById(id);
     if (!ticket) {
         return res.status(404).json({ message: "Ticket not found" });
     }
+    await Ticket.deleteOne({ _id: id });
     res.json({ message: "Ticket deleted successfully" });
 }
 
